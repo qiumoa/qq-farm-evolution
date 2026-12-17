@@ -1,8 +1,9 @@
 services:
   qq-farm-bot:
-    build:
-      context: .
-      dockerfile: core/Dockerfile
+    image: ghcr.io/qiumoa/qq-farm-evolution:latest
+    pull_policy: always
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     container_name: qq-farm-bot
     restart: unless-stopped
 
@@ -43,3 +44,11 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  watchtower:
+    image: containrrr/watchtower:1.7.1
+    container_name: qq-farm-watchtower
+    restart: unless-stopped
+    command: --interval 600 --cleanup --label-enable
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
