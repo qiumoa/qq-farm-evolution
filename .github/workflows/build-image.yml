@@ -63,6 +63,13 @@ jobs:
           ref: ${{ steps.upstream.outputs.sha }}
           fetch-depth: 1
 
+      - name: Use official public registries
+        if: steps.check.outputs.changed == 'true'
+        shell: bash
+        run: |
+          sed -i 's#docker\.1ms\.run/library/node:20-alpine#node:20-alpine#g' core/Dockerfile
+          sed -i 's#https://registry.npmmirror.com#https://registry.npmjs.org#g' core/Dockerfile
+
       - name: Build and push image
         if: steps.check.outputs.changed == 'true'
         uses: docker/build-push-action@v6
